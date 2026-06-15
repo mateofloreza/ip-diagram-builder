@@ -1,0 +1,229 @@
+{
+  "version": "1.0.0",
+  "networks": [
+    {
+      "id": "oam",
+      "name": "OAM",
+      "cidr": "10.0.0.0/24",
+      "gateway": "10.0.0.1",
+      "vlanId": 100,
+      "mtu": 1500,
+      "purpose": "Operations, Administration and Management traffic",
+      "color": "#3b82f6",
+      "enabled": true,
+      "category": "OAM"
+    },
+    {
+      "id": "internal-api",
+      "name": "Internal API",
+      "cidr": "10.1.0.0/24",
+      "gateway": "10.1.0.1",
+      "vlanId": 101,
+      "mtu": 1500,
+      "purpose": "Internal API communication between services",
+      "color": "#8b5cf6",
+      "enabled": true,
+      "category": "Internal API"
+    },
+    {
+      "id": "public-api",
+      "name": "Public API",
+      "cidr": "172.16.0.0/24",
+      "gateway": "172.16.0.1",
+      "vlanId": 200,
+      "mtu": 1500,
+      "purpose": "Public-facing API endpoints",
+      "color": "#10b981",
+      "enabled": true,
+      "category": "Public API"
+    },
+    {
+      "id": "bmc",
+      "name": "BMC",
+      "cidr": "192.168.0.0/24",
+      "gateway": "192.168.0.1",
+      "vlanId": 10,
+      "mtu": 1500,
+      "purpose": "Baseboard Management Controller out-of-band access",
+      "color": "#f59e0b",
+      "enabled": true,
+      "category": "BMC"
+    },
+    {
+      "id": "underlay",
+      "name": "Underlay",
+      "cidr": "10.10.0.0/24",
+      "gateway": "10.10.0.1",
+      "vlanId": null,
+      "mtu": 9000,
+      "purpose": "Physical underlay network for overlay tunnels (VXLAN/GENEVE)",
+      "color": "#64748b",
+      "enabled": true,
+      "category": "Underlay"
+    },
+    {
+      "id": "provider",
+      "name": "Provider Network",
+      "cidr": "203.0.113.0/24",
+      "gateway": "203.0.113.1",
+      "vlanId": 300,
+      "mtu": 1500,
+      "purpose": "Neutron provider/flat network for floating IPs",
+      "color": "#ef4444",
+      "enabled": true,
+      "category": "Provider Network"
+    },
+    {
+      "id": "storage-access",
+      "name": "Storage Access",
+      "cidr": "10.20.0.0/24",
+      "gateway": "10.20.0.1",
+      "vlanId": 400,
+      "mtu": 9000,
+      "purpose": "Ceph frontend / storage client access network",
+      "color": "#f97316",
+      "enabled": true,
+      "category": "Storage Access"
+    },
+    {
+      "id": "storage-replication",
+      "name": "Storage Replication",
+      "cidr": "10.21.0.0/24",
+      "gateway": "10.21.0.1",
+      "vlanId": 401,
+      "mtu": 9000,
+      "purpose": "Ceph OSD replication and heartbeat traffic",
+      "color": "#ec4899",
+      "enabled": true,
+      "category": "Storage Replication"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "leaf-1",
+      "label": "Leaf-1 (Rack A)",
+      "type": "switch",
+      "group": "Rack A",
+      "networks": ["oam", "internal-api", "underlay", "bmc"],
+      "position": { "x": 200, "y": 60 }
+    },
+    {
+      "id": "leaf-2",
+      "label": "Leaf-2 (Rack B)",
+      "type": "switch",
+      "group": "Rack B",
+      "networks": ["oam", "internal-api", "underlay", "bmc", "storage-access", "storage-replication"],
+      "position": { "x": 700, "y": 60 }
+    },
+    {
+      "id": "ctrl-1",
+      "label": "Controller-1",
+      "type": "host",
+      "group": "Rack A",
+      "networks": ["oam", "internal-api", "underlay", "bmc"],
+      "position": { "x": 60, "y": 240 }
+    },
+    {
+      "id": "ctrl-2",
+      "label": "Controller-2",
+      "type": "host",
+      "group": "Rack A",
+      "networks": ["oam", "internal-api", "underlay", "bmc"],
+      "position": { "x": 200, "y": 240 }
+    },
+    {
+      "id": "ctrl-3",
+      "label": "Controller-3",
+      "type": "host",
+      "group": "Rack A",
+      "networks": ["oam", "internal-api", "underlay", "bmc"],
+      "position": { "x": 340, "y": 240 }
+    },
+    {
+      "id": "compute-1",
+      "label": "Compute-1",
+      "type": "host",
+      "group": "Rack B",
+      "networks": ["oam", "internal-api", "underlay", "bmc"],
+      "position": { "x": 560, "y": 240 }
+    },
+    {
+      "id": "compute-2",
+      "label": "Compute-2",
+      "type": "host",
+      "group": "Rack B",
+      "networks": ["oam", "internal-api", "underlay", "bmc"],
+      "position": { "x": 700, "y": 240 }
+    },
+    {
+      "id": "compute-3",
+      "label": "Compute-3",
+      "type": "host",
+      "group": "Rack B",
+      "networks": ["oam", "internal-api", "underlay", "bmc"],
+      "position": { "x": 840, "y": 240 }
+    },
+    {
+      "id": "storage-1",
+      "label": "Ceph-OSD-1",
+      "type": "host",
+      "group": "Rack B",
+      "networks": ["oam", "storage-access", "storage-replication", "bmc"],
+      "position": { "x": 480, "y": 440 }
+    },
+    {
+      "id": "storage-2",
+      "label": "Ceph-OSD-2",
+      "type": "host",
+      "group": "Rack B",
+      "networks": ["oam", "storage-access", "storage-replication", "bmc"],
+      "position": { "x": 600, "y": 440 }
+    },
+    {
+      "id": "storage-3",
+      "label": "Ceph-OSD-3",
+      "type": "host",
+      "group": "Rack B",
+      "networks": ["oam", "storage-access", "storage-replication", "bmc"],
+      "position": { "x": 720, "y": 440 }
+    },
+    {
+      "id": "storage-4",
+      "label": "Ceph-OSD-4",
+      "type": "host",
+      "group": "Rack B",
+      "networks": ["oam", "storage-access", "storage-replication", "bmc"],
+      "position": { "x": 840, "y": 440 }
+    },
+    {
+      "id": "storage-5",
+      "label": "Ceph-OSD-5",
+      "type": "host",
+      "group": "Rack B",
+      "networks": ["oam", "storage-access", "storage-replication", "bmc"],
+      "position": { "x": 960, "y": 440 }
+    },
+    {
+      "id": "storage-6",
+      "label": "Ceph-OSD-6",
+      "type": "host",
+      "group": "Rack B",
+      "networks": ["oam", "storage-access", "storage-replication", "bmc"],
+      "position": { "x": 1080, "y": 440 }
+    }
+  ],
+  "edges": [
+    { "id": "e-l1-ctrl1", "source": "leaf-1", "target": "ctrl-1",   "networkId": "oam",       "label": "OAM" },
+    { "id": "e-l1-ctrl2", "source": "leaf-1", "target": "ctrl-2",   "networkId": "oam",       "label": "OAM" },
+    { "id": "e-l1-ctrl3", "source": "leaf-1", "target": "ctrl-3",   "networkId": "oam",       "label": "OAM" },
+    { "id": "e-l2-cm1",   "source": "leaf-2", "target": "compute-1","networkId": "oam",       "label": "OAM" },
+    { "id": "e-l2-cm2",   "source": "leaf-2", "target": "compute-2","networkId": "oam",       "label": "OAM" },
+    { "id": "e-l2-cm3",   "source": "leaf-2", "target": "compute-3","networkId": "oam",       "label": "OAM" },
+    { "id": "e-l2-st1",   "source": "leaf-2", "target": "storage-1","networkId": "storage-access", "label": "Storage" },
+    { "id": "e-l2-st2",   "source": "leaf-2", "target": "storage-2","networkId": "storage-access", "label": "Storage" },
+    { "id": "e-l2-st3",   "source": "leaf-2", "target": "storage-3","networkId": "storage-access", "label": "Storage" },
+    { "id": "e-l2-st4",   "source": "leaf-2", "target": "storage-4","networkId": "storage-access", "label": "Storage" },
+    { "id": "e-l2-st5",   "source": "leaf-2", "target": "storage-5","networkId": "storage-access", "label": "Storage" },
+    { "id": "e-l2-st6",   "source": "leaf-2", "target": "storage-6","networkId": "storage-access", "label": "Storage" }
+  ]
+}

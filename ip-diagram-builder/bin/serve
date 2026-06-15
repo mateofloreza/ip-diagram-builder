@@ -1,0 +1,4 @@
+#!/bin/sh
+# Snap entry-point wrapper.
+# $SNAP is set by snapd to the snap's read-only mount directory.
+exec "$SNAP/usr/bin/node" "$SNAP/bin/server.mjs"

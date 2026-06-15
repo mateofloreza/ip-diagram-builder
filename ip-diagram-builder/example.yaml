@@ -1,0 +1,121 @@
+version: "1.0"
+
+# ── Node groups ───────────────────────────────────────────────────────────────
+# Each role becomes a column in the diagram.
+# count   : number of nodes — auto-generates labels like Control-1, Control-2 …
+# label   : (optional) override the label prefix, defaults to capitalised role
+# networks: list of network ids this role connects to (must match ids below)
+
+nodes:
+  - role: infra
+    count: 3
+    networks: [pxe, oam, bmc, provider, backup, public-api, internal-api, underlay]
+
+  - role: control
+    count: 3
+    networks: [pxe, oam, bmc, provider, backup, public-api, internal-api, underlay]
+
+  - role: compute
+    count: 3
+    networks: [pxe, oam, bmc, provider, internal-api, underlay]
+
+  - role: storage
+    count: 3
+    networks: [pxe, oam, bmc, storage-access, storage-replication]
+
+# ── Networks ──────────────────────────────────────────────────────────────────
+# Required : id, cidr
+# Optional : name (defaults to id), vlan (null = untagged), mtu (default 1500),
+#            routeable (default false), purpose, color (auto-assigned if omitted)
+# gateway  : derived automatically from cidr when routeable: true
+
+networks:
+  - id: pxe
+    name: PXE
+    cidr: 10.0.0.0/24
+    vlan:                    # omit or leave blank = untagged
+    mtu: 1500
+    routeable: false
+    purpose: untagged / provisioning
+    color: "#94a3b8"
+
+  - id: oam
+    name: OAM
+    cidr: 10.1.0.0/24
+    vlan: 100
+    mtu: 1500
+    routeable: true
+    purpose: ntp/dns/mgmt
+    color: "#22d3ee"
+
+  - id: bmc
+    name: BMC / iLO
+    cidr: 10.2.0.0/24
+    vlan: 10
+    mtu: 1500
+    routeable: false
+    purpose: out-of-band
+    color: "#3b82f6"
+
+  - id: provider
+    name: Provider Network
+    cidr: 203.0.113.0/24
+    vlan: 200
+    mtu: 1500
+    routeable: true
+    purpose: floating IPs
+    color: "#4ade80"
+
+  - id: backup
+    name: Backup
+    cidr: 10.3.0.0/24
+    vlan: 300
+    mtu: 1500
+    routeable: true
+    purpose: backup traffic
+    color: "#facc15"
+
+  - id: public-api
+    name: OpenStack Public API
+    cidr: 172.16.0.0/24
+    vlan: 400
+    mtu: 1500
+    routeable: true
+    purpose: openstack public api
+    color: "#a78bfa"
+
+  - id: internal-api
+    name: OpenStack Internal API
+    cidr: 10.4.0.0/24
+    vlan: 401
+    mtu: 1500
+    routeable: false
+    purpose: openstack internal api
+    color: "#38bdf8"
+
+  - id: underlay
+    name: SDN Underlay
+    cidr: 10.5.0.0/24
+    vlan: 500
+    mtu: 9000
+    routeable: false
+    purpose: SDN underlay / OVN geneve
+    color: "#fb923c"
+
+  - id: storage-access
+    name: Storage Access
+    cidr: 10.6.0.0/24
+    vlan: 600
+    mtu: 9000
+    routeable: false
+    purpose: Ceph frontend
+    color: "#f97316"
+
+  - id: storage-replication
+    name: Storage Replication
+    cidr: 10.7.0.0/24
+    vlan: 601
+    mtu: 9000
+    routeable: false
+    purpose: Ceph OSD replication
+    color: "#ec4899"

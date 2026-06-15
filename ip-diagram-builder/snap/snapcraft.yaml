@@ -1,0 +1,50 @@
+name: ip-diagram-builder
+base: core24
+version: '1.0.0'
+summary: IP Planning Diagram Builder
+description: |
+  A browser-based network/IP planning diagram builder for solution architects.
+  Generates clean bus-matrix diagrams suitable for design documents.
+  Supports YAML and JSON import/export, PNG and SVG export.
+  Runs fully offline — no backend or external API required.
+
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+
+apps:
+  ip-diagram:
+    command: bin/serve
+    plugs:
+      - network-bind
+
+parts:
+  app:
+    plugin: nil
+    source: .
+    source-type: local
+    build-packages:
+      - curl
+      - ca-certificates
+    override-build: |
+      curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+      apt-get install -y nodejs
+      npm ci
+      npm run build
+      mkdir -p "$CRAFT_PART_INSTALL/app"
+      cp -r dist/ "$CRAFT_PART_INSTALL/app/dist"
+      mkdir -p "$CRAFT_PART_INSTALL/bin"
+      cp server.mjs "$CRAFT_PART_INSTALL/bin/server.mjs"
+      cp bin/serve  "$CRAFT_PART_INSTALL/bin/serve"
+      chmod +x      "$CRAFT_PART_INSTALL/bin/serve"
+    stage:
+      - app/dist
+      - bin/server.mjs
+      - bin/serve
+
+  node-runtime:
+    plugin: nil
+    stage-packages:
+      - nodejs
